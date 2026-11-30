@@ -1,4 +1,4 @@
-MIT License (código: HTML, CSS y JavaScript propios de este repositorio)
+MIT License
 
 Copyright (c) 2026 Nahuel Mosse
 
@@ -19,8 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-Alcance: esta licencia cubre solo el código propio. Las imágenes de assets/
-(latas renderizadas, arte de etiqueta), la marca y el nombre "Cebador" no se
-licencian bajo MIT; ver la tabla de créditos del README. Las fuentes (OFL 1.1,
-carpeta fonts/) y vendor/ (GSAP, Lenis) conservan sus propias licencias.

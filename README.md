@@ -43,7 +43,7 @@ Abrir `index.html` directo con `file://` no alcanza: la secuencia de cuadros se 
 | GSAP 3.12.5 (`vendor/gsap.min.js`) | GreenSock | Licencia estándar sin cargo de GSAP (https://gsap.com/standard-license), no es MIT |
 | Lenis 1.1.18 (`vendor/lenis.min.js`) | darkroomengineering | MIT |
 
-Nota sobre los assets: la licencia MIT cubre solo el código. El nombre y la marca "Cebador", las latas y el arte de etiqueta no se ceden para uso comercial.
+Alcance de la licencia: `LICENSE` (MIT) cubre solo el código propio de la tabla. Las imágenes de `assets/` (latas renderizadas, arte de etiqueta), la marca y el nombre "Cebador" no se licencian: todos los derechos reservados. Las fuentes de `fonts/` y lo que está en `vendor/` conservan sus propias licencias.
 
 ## Aviso
 
