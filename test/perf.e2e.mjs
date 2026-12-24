@@ -47,7 +47,7 @@ test('the opening frames are not fetched before the first interaction or idle @C
   await withPage(async page => {
     const early = [];
     let loaded = false;
-    page.on('request', r => { if (!loaded && r.url().includes('/assets/open/')) early.push(r.url()); });
+    page.on('request', r => { if (!loaded && r.url().includes('/assets/can/open/')) early.push(r.url()); });
     await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(LOADED, null, { timeout: 30000 });
     loaded = true;

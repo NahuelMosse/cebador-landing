@@ -1,0 +1,39 @@
+import { FLAVORS } from '../../../../flavors.js';
+import { createCan, preloadTurn } from '../../stage/presentation/can.js';
+
+const BACK = .5;
+
+export function mountSmallPrint({ current, reduced }) {
+  const gsap = window.gsap, list = document.querySelector('#ingredientes'), canvas = document.querySelector('#can2'), can = createCan(canvas, current);
+  let drag = null, speed = 0, touched = false, near = false;
+
+  function write(k) {
+    list.innerHTML = FLAVORS[k].list.map(x => `<li><span>${x}</span></li>`).join('');
+    if (!reduced) gsap.from(list.querySelectorAll('span'), { yPercent: 105, duration: .6, stagger: .06, ease: 'power4.out' });
+  }
+  const turnTo = v => { can.state.turn = v; can.draw(); canvas.setAttribute('aria-valuenow', Math.round(((v % 1) + 1) % 1 * 360)); };
+  const spin = (turn, duration, ease) => { gsap.killTweensOf(can.state); gsap.to(can.state, { turn, duration, ease, onUpdate: () => turnTo(can.state.turn) }); };
+
+  canvas.addEventListener('pointerdown', e => { touched = true; gsap.killTweensOf(can.state); preloadTurn(can.state.flavor); drag = { x: e.clientX, turn: can.state.turn }; speed = 0; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => { if (!drag) return; const v = drag.turn + (e.clientX - drag.x) / (canvas.offsetWidth * 1.1); speed = v - can.state.turn; turnTo(v); });
+  const drop = () => { if (!drag) return; drag = null; if (!reduced) spin(can.state.turn + speed * 9, 1, 'power3.out'); };
+  canvas.addEventListener('pointerup', drop); canvas.addEventListener('pointercancel', drop);
+  canvas.addEventListener('keydown', e => {
+    const dir = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!dir) return;
+    e.preventDefault(); touched = true; preloadTurn(can.state.flavor); turnTo(can.state.turn + dir / 12);
+  });
+  new IntersectionObserver(([entry], watch) => {
+    if (!entry.isIntersecting) return;
+    watch.disconnect();
+    preloadTurn(can.state.flavor).then(() => { if (touched) return; if (reduced) turnTo(BACK); else spin(BACK, 1.4, 'power2.inOut'); });
+  }, { threshold: .45 }).observe(canvas);
+
+  const fetchTurn = () => preloadTurn(can.state.flavor).then(can.draw);
+  new IntersectionObserver(([entry], watch) => {
+    if (!entry.isIntersecting) return;
+    watch.disconnect(); near = true; fetchTurn();
+  }, { rootMargin: '100% 0px' }).observe(canvas);
+
+  write(current);
+  return { show(k) { can.state.flavor = k; write(k); if (near) fetchTurn(); } };
+}

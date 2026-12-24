@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es-AR" data-flavor="menta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La marca · Cebador</title>
+<meta name="description" content="El símbolo, los colores, los personajes y la voz de Cebador.">
+<meta name="theme-color" content="#3fd68f">
+<link rel="icon" href="assets/art/icono.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Chango.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="marca.css">
+</head>
+<body class="manual">
+<a class="salto" href="#contenido">Ir al contenido</a>
+<header class="nav">
+  <a class="marca" href="index.html" aria-label="Cebador, volver a la página"><svg aria-hidden="true"><use href="assets/art/simbolo.svg#d"/></svg><span>Cebador</span></a>
+  <nav aria-label="Principal"><a href="#simbolo">Símbolo</a><a href="#mitades">Dibujo</a><a href="#colores">Colores</a><a href="#voz">Voz</a><a href="#calle">En la calle</a></nav>
+</header>
+
+<main id="contenido">
+  <section class="tapa" id="simbolo" aria-labelledby="hTapa">
+    <h1 id="hTapa">Un mate con bigote.</h1>
+    <svg class="tapa-s" role="img" aria-label="Símbolo de Cebador: un mate con bombilla y bigote"><use href="assets/art/simbolo.svg#d"/></svg>
+    <p>Es el que ceba. La boina es la boca del mate, el bigote es la espuma, y la bombilla va siempre para el mismo lado.</p>
+  </section>
+
+  <section class="tamanos" aria-label="El símbolo en distintos tamaños y fondos">
+    <figure class="en-tinta"><svg style="--t:190px"><use href="assets/art/simbolo.svg#d"/></svg><figcaption>Sobre tinta</figcaption></figure>
+    <figure><div class="firma"><svg><use href="assets/art/simbolo.svg#d"/></svg><b>Cebador</b></div><figcaption>Con el nombre, siempre en Chango</figcaption></figure>
+    <figure><div class="escala"><svg style="--t:96px"><use href="assets/art/simbolo.svg#d"/></svg><svg style="--t:48px"><use href="assets/art/simbolo.svg#d"/></svg><svg style="--t:24px"><use href="assets/art/simbolo.svg#d"/></svg></div><figcaption>Se lee hasta los 24 píxeles</figcaption></figure>
+  </section>
+
+  <section class="mitades" id="mitades" aria-labelledby="hMit">
+    <h2 id="hMit">Media cara al sol, media a la sombra.</h2>
+    <p>Todos los dibujos salen de la misma regla: tinta, papel y dos tonos del sabor. Sin grises, sin degradados, sin contornos.</p>
+    <ul class="elenco">
+      <li data-c="pomelo"><svg aria-hidden="true"><use href="assets/art/caras.svg#pomelo"/></svg><h3>Doña Lucha</h3><p>Pomelo. Sabe algo de vos y no lo va a decir.</p></li>
+      <li data-c="menta"><svg aria-hidden="true"><use href="assets/art/caras.svg#menta"/></svg><h3>Don Ramón</h3><p>Menta. Ceba desde antes de que hubiera latas.</p></li>
+      <li data-c="maracuya"><svg aria-hidden="true"><use href="assets/art/caras.svg#maracuya"/></svg><h3>Tobi</h3><p>Maracuyá. Pregunta si ya le toca. No le toca.</p></li>
+    </ul>
+  </section>
+
+  <section class="colores" id="colores" aria-labelledby="hCol">
+    <h2 id="hCol">Un sabor, dos tonos.</h2>
+    <ul>
+      <li data-c="pomelo"><b>Pomelo</b><span>#FF6F61</span><span class="hondo">#D11F3E</span></li>
+      <li data-c="menta"><b>Menta</b><span>#3FD68F</span><span class="hondo">#0B7A55</span></li>
+      <li data-c="maracuya"><b>Maracuyá</b><span>#FFB800</span><span class="hondo">#CB4500</span></li>
+      <li class="tinta"><b>Tinta</b><span>#160D10</span></li>
+      <li class="papel"><b>Papel</b><span>#FFFFFF</span></li>
+    </ul>
+  </section>
+
+  <section class="voz" id="voz" aria-labelledby="hVoz">
+    <h2 id="hVoz">Habla como en la ronda.</h2>
+    <dl>
+      <div><dt>Decimos</dt><dd>El primero es mío.</dd><dd>Leé la letra chica. Está grande.</dd><dd>Bueno. No te cebo más.</dd></div>
+      <div class="no"><dt>No decimos</dt><dd>Descubrí una nueva experiencia.</dd><dd>El sabor que te conecta.</dd><dd>¡Gracias por tu compra!</dd></div>
+    </dl>
+  </section>
+
+  <section class="calle" id="calle" aria-labelledby="hCalle">
+    <h2 id="hCalle">En la calle.</h2>
+    <div class="afiches" role="group" aria-label="Afiches" tabindex="0">
+      <figure class="afiche" data-c="pomelo"><p>Decime que está rico y seguí tomando.</p><svg aria-hidden="true"><use href="assets/art/caras.svg#pomelo"/></svg><figcaption>Cebador</figcaption></figure>
+      <figure class="afiche" data-c="menta"><p>El primero es mío.</p><svg aria-hidden="true"><use href="assets/art/caras.svg#menta"/></svg><figcaption>Cebador</figcaption></figure>
+      <figure class="afiche" data-c="maracuya"><p>¿Ya me toca?</p><svg aria-hidden="true"><use href="assets/art/caras.svg#maracuya"/></svg><figcaption>Cebador</figcaption></figure>
+    </div>
+    <div class="cosas">
+      <figure class="latas"><img src="assets/can/still/pomelo.webp" alt="Lata de pomelo" loading="lazy"><img src="assets/can/still/menta.webp" alt="Lata de menta" loading="lazy"><img src="assets/can/still/maracuya.webp" alt="Lata de maracuyá" loading="lazy"></figure>
+      <figure class="posavasos" role="img" aria-label="Posavasos redondo que dice No digas gracias"><svg viewBox="0 0 400 400"><defs><path id="aro" d="M200 200m-152 0a152 152 0 1 1 304 0a152 152 0 1 1-304 0"/></defs><circle class="p" cx="200" cy="200" r="198"/><circle cx="200" cy="200" r="122" style="fill:var(--claro)"/><text class="k"><textPath href="#aro" textLength="940" lengthAdjust="spacing">No digas gracias. No digas gracias. </textPath></text><use href="assets/art/simbolo.svg#d" x="125" y="118" width="150" height="158"/></svg></figure>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <p class="pie-marca" aria-hidden="true">Cebador</p>
+  <p>Cebador es una marca ficticia, hecha como ejercicio de diseño. No se vende nada: ni las latas, ni los precios, ni Don Ramón son reales.</p>
+  <nav aria-label="Pie"><a href="index.html">La página</a><a href="index.html#ronda">Armá tu ronda</a><a href="https://github.com/NahuelMosse/cebador-landing">El código</a></nav>
+</footer>
+</body>
+</html>

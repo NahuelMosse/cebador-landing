@@ -1,0 +1,121 @@
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+
+const { KIT_PLAYWRIGHT_ROOT: root, APP_URL: baseUrl, AXE_PATH: axePath } = process.env;
+if (!root || !baseUrl || !axePath) throw new Error('KIT_PLAYWRIGHT_ROOT (a folder whose node_modules has playwright), APP_URL (the running landing) and AXE_PATH (axe.min.js) must be set');
+const { chromium } = createRequire(import.meta.url)(`${root}/node_modules/playwright`);
+
+const DESK = { width: 1920, height: 950 }, LAPTOP = { width: 1366, height: 700 }, PHONE = { width: 390, height: 844 }, SMALL = { width: 320, height: 640 };
+let browser;
+before(async () => { browser = await chromium.launch(); });
+after(() => browser.close());
+
+async function open(t, viewport, { path = '', reduced = false } = {}) {
+  const context = await browser.newContext({ viewport, reducedMotion: reduced ? 'reduce' : 'no-preference' });
+  t.after(() => context.close());
+  const page = await context.newPage(), errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('response', r => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
+  await page.goto(new URL(path, baseUrl).href);
+  if (!path) { await page.waitForFunction(() => document.documentElement.dataset.loaded === '1'); await page.waitForTimeout(1200); }
+  return { page, errors };
+}
+const jump = (page, id) => page.evaluate(id => scrollTo({ top: document.getElementById(id).offsetTop, behavior: 'instant' }), id);
+
+async function violations(page) {
+  await page.addScriptTag({ path: axePath });
+  return page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] })).violations.map(v => `${v.id}: ${v.nodes.map(n => n.target).join(' | ')}`));
+}
+
+for (const [name, size] of Object.entries({ DESK, LAPTOP, PHONE, SMALL })) {
+  test(`nothing sticks out sideways nor fails to load at ${name} @CEB-3-S8`, async t => {
+    for (const path of ['', 'marca.html']) {
+      const { page, errors } = await open(t, size, { path });
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), size.width, path);
+      assert.deepEqual(errors, []);
+    }
+  });
+}
+
+for (const [name, size] of Object.entries({ DESK, LAPTOP })) {
+  test(`every section fits one screen at ${name} @CEB-3-S8`, async t => {
+    const { page } = await open(t, size);
+    const tall = await page.evaluate(() => [...document.querySelectorAll('main > section:not(.reglas)')].filter(s => s.offsetHeight > innerHeight + 1).map(s => `${s.id} ${s.offsetHeight}`));
+    assert.deepEqual(tall, []);
+  });
+}
+
+test('sliding the tab opens the can and offers the box, and it closes again @CEB-3-S2', async t => {
+  const { page } = await open(t, PHONE);
+  const rail = await page.locator('#riel').boundingBox(), height = await page.evaluate(() => document.body.scrollHeight);
+  await page.mouse.move(rail.x + 50, rail.y + 28); await page.mouse.down();
+  await page.mouse.move(rail.x + rail.width * .4, rail.y + 28, { steps: 6 }); await page.mouse.up();
+  await page.waitForTimeout(700);
+  assert.equal(await page.locator('#pedir').getAttribute('inert'), '', 'a half slide goes back');
+  await page.mouse.move(rail.x + 50, rail.y + 28); await page.mouse.down();
+  await page.mouse.move(rail.x + rail.width * .95, rail.y + 28, { steps: 12 }); await page.mouse.up();
+  await page.locator('#pedir:not([inert])').waitFor();
+  assert.equal(await page.evaluate(() => document.body.scrollHeight), height, 'opening the can does not change the height of the page');
+  await page.click('#heroAdd');
+  await page.locator('#cart[open]').waitFor();
+  assert.match(await page.locator('#lines').innerText(), /6 de menta/i);
+  await page.click('#cartX');
+});
+
+test('the tab works from the keyboard @CEB-3-S2', async t => {
+  const { page } = await open(t, DESK);
+  await page.focus('#anilla'); await page.keyboard.press('Enter');
+  await page.locator('#pedir:not([inert])').waitFor();
+});
+
+test('choosing a flavor changes the page without changing its height @CEB-3-S1', async t => {
+  const { page } = await open(t, DESK);
+  const height = () => page.evaluate(() => document.body.scrollHeight), before = await height();
+  for (const [i, k] of [[0, 'pomelo'], [2, 'maracuya'], [1, 'menta']]) {
+    await page.locator('.quien label').nth(i).click();
+    await page.waitForTimeout(1600);
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.flavor), k);
+    assert.equal(await height(), before);
+  }
+});
+
+test('a mixed box goes to the cart with its price, and is ordered @CEB-3-S6', async t => {
+  const { page } = await open(t, DESK);
+  await jump(page, 'ronda'); await page.waitForTimeout(600);
+  await page.locator('#boxSizes label').nth(1).click();
+  assert.equal(await page.locator('#grid button').count(), 12);
+  await page.locator('#fill button').first().click();
+  await page.locator('#grid button').first().click();
+  const price = (await page.locator('#boxPrice').innerText()).trim();
+  await page.click('#boxAdd');
+  assert.match(await page.locator('#lines').innerText(), /11 de pomelo, 1 de menta/i);
+  assert.equal((await page.locator('#total').innerText()).trim(), price);
+  await page.click('#checkout');
+  await page.waitForFunction(() => document.querySelector('#done').textContent.trim().length > 0);
+});
+
+test('saying gracias ends the round @CEB-3-S5', async t => {
+  const { page } = await open(t, PHONE);
+  await jump(page, 'otro'); await page.waitForTimeout(700);
+  await page.click('#gracias');
+  await page.waitForFunction(() => /No te cebo más/.test(document.querySelector('#chau').textContent));
+});
+
+for (const [name, size] of Object.entries({ DESK, PHONE })) {
+  test(`axe finds nothing at ${name}, cart included @CEB-3-S8`, async t => {
+    const { page } = await open(t, size, { reduced: true });
+    assert.deepEqual(await violations(page), []);
+    await page.click('#cartBtn');
+    assert.deepEqual(await violations(page), []);
+    const { page: brand } = await open(t, size, { path: 'marca.html' });
+    assert.deepEqual(await violations(brand), []);
+  });
+}
+
+test('with reduced motion nothing runs by itself and every rule can be read @CEB-3-S8', async t => {
+  const { page } = await open(t, DESK, { reduced: true });
+  assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
+  await page.locator('#lista li').last().scrollIntoViewIfNeeded();
+  for (const li of await page.locator('#lista li').all()) { await li.scrollIntoViewIfNeeded(); assert.ok(await li.isVisible()); }
+});
