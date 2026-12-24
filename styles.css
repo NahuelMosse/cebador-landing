@@ -121,10 +121,14 @@ h2.regla.ahora{transform:translate(-50%,-50%)}
 .fruta{position:absolute;left:50%;top:42%;width:min(52svh,25vw);height:min(52svh,25vw);transform:translate(-50%,-50%);transition:transform .9s var(--sale),left .8s var(--sale),top .8s var(--sale)}
 .gusto:not(.abierto):active .fruta{transform:translate(-50%,-50%) scale(.95)}
 .abierto .gusto-abrir{pointer-events:none}
-.abierto .fruta{left:76%;top:50%;transform:translate(-50%,-50%) rotate(-24deg) scale(1.75)}
+.abierto .fruta{left:81%;top:50%;transform:translate(-50%,-50%) rotate(-24deg) scale(1.75)}
 .gusto-n{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);font:400 clamp(24px,2.5vw,46px)/1 Chango;white-space:nowrap}
-.abierto .gusto-n{left:var(--marg);bottom:auto;top:clamp(40px,8svh,90px);transform:none;font-size:min(8.6vw,17svh)}
-.gusto-lata{position:absolute;z-index:2;right:24%;top:50%;height:min(86svh,50vw);width:auto;transform:translate(50%,-50%) translateY(120%) rotate(16deg);transition:transform .8s var(--sale);pointer-events:none}
+.abierto .gusto-n{left:var(--marg);bottom:auto;top:clamp(40px,8svh,90px);transform:none;font-size:calc(30vw/var(--ancho))}
+/* Lo que mide cada nombre, en em: los tres ocupan el mismo ancho, a la izquierda de la fruta */
+.gusto{--ancho:4}
+.gusto:nth-of-type(1){--ancho:4.85}
+.gusto:nth-of-type(3){--ancho:6.45}
+.gusto-lata{position:absolute;z-index:2;right:20%;top:50%;height:min(86svh,50vw);width:auto;transform:translate(50%,-50%) translateY(120%) rotate(16deg);transition:transform .8s var(--sale);pointer-events:none}
 .abierto .gusto-lata{transform:translate(50%,-46%) rotate(-7deg);transition-delay:.12s}
 .gusto-in{position:absolute;z-index:3;left:var(--marg);bottom:clamp(32px,7svh,72px);width:min(24vw,430px);display:grid;gap:20px;justify-items:start;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 .abierto .gusto-in{opacity:1;visibility:visible;transition:opacity .4s .35s,visibility .4s .35s}
@@ -307,7 +311,8 @@ h2.regla.ahora{transform:translate(-50%,-50%)}
   .mano .boton{min-height:60px;font-size:22px;padding:0 30px;bottom:-8px}
   .perro{width:150px;height:150px;left:auto;right:18px;transform:none}
   .perro-txt{left:var(--marg);right:180px;bottom:24px}
-  .pie{grid-template-columns:1fr}
+  .pie{grid-template-columns:minmax(0,1fr)}
+  .pie-marca{font-size:15.6vw}
 }
 @media (max-width:360px){
   .marca span{display:none}
