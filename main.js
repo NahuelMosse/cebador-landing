@@ -1,6 +1,7 @@
 import { preloadCalmly, preloadReady, preloadTilt } from './src/modules/stage/presentation/can.js';
 import { mountScene } from './src/modules/stage/presentation/scene.js';
 import { showProgress, leave } from './src/modules/loader/presentation/loader.js';
+import { mountChoosers } from './src/modules/flavor/presentation/choosers.js';
 import { mountHero } from './src/modules/flavor/presentation/hero.js';
 import { mountPanels } from './src/modules/flavor/presentation/panels.js';
 import { mountSmallPrint } from './src/modules/flavor/presentation/small-print.js';
@@ -15,14 +16,14 @@ const THEME = { pomelo: '#ff6f61', menta: '#3fd68f', maracuya: '#ffb800' };
 
 const shop = mountShop({ reduced, current });
 const print = mountSmallPrint({ reduced, current });
-const hero = mountHero({ scene: mountScene({ flavor: current, reduced }), reduced, onFlavor });
+const choosers = mountChoosers({ current });
+const hero = mountHero({ scene: mountScene({ flavor: current, reduced }), reduced, choosers, onFlavor });
 mountPanels({ onAdd: (k, button) => shop.add([k], button) });
 mountRonda({ reduced });
-mountClosing();
+const closing = mountClosing({ reduced });
 
 function onFlavor(k) {
-  print.show(k); shop.setFlavor(k);
-  document.querySelector('#otraLata').src = `assets/can/turn/${k}-00.avif`;
+  print.show(k); shop.setFlavor(k); closing.show(k);
   document.querySelector('meta[name=theme-color]').content = THEME[k];
 }
 

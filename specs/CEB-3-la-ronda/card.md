@@ -16,6 +16,12 @@ not_read: none (no attachments or links)
 - S8 · "intenta llevarla al maximo estandar de este kit": no sideways scroll from 320 to 1920 px, each section fits a desktop screen, axe finds nothing, reduced motion is respected
 - S9 · "el foco estaba en la lata", "muy plano todo": the can is the biggest thing on the first screen and stands on the same table, under the same camera, as the people and the fruit; scrolling lifts that camera until the round is seen from above
 - S10 · "los botones cambien de lugar segun el contenido, es super molesto": no control moves or changes size because of what a click changed
+- S11 · "siento que la lata gira al reves": a dragged can turns to the side the finger goes, in the first screen and beside the ingredients, and keeps going that way when let go
+- S12 · "el scroll en la seccion de la ronda siento que es muy largo": going round the table takes at most three and a half screens
+- S13 · "no se puede cambir la lata, pasa lo mismo mas abajo": the flavor is changed wherever there is a can, and the page, every can and every chooser agree
+- S14 · "las etiquetas de las latas no siguen las reglamentaciones nacionales": each label carries the caffeine legend at the top of the front, the name of the product, the net content, the ingredients, the nutrition table, the maker, the registrations and the lot; no claim the law forbids beside that legend · checked by eye on the drawn labels
+- S15 · "y te falto actualizar la marca de cebador": the brand sheet shows the wooden figures beside their printed faces, the unrolled label and the rules of the table · tests: @CEB-3-S8
+- CEB-3-ASM-03 · Ley 27.642 bans cartoons and mascots on a package with a warning legend; the three characters are adults and stay on the can, as the brand is fictional. A real launch needs a lawyer's reading · S14
 - CEB-3-ASM-01 · the brand is still fictional and says so in the footer, the brand sheet and the README · S8
 - CEB-3-ASM-02 · the city tabs, the shops, the newsletter and the reviews are gone: they were invented data that told nothing about the brand · S1
 
@@ -25,6 +31,8 @@ not_read: none (no attachments or links)
 - T2 · S3 · src/modules/ronda/ · tests: test/turn.test.mjs
 - T5 · S9 · src/modules/stage/, assets/foto/ · tests: test/camera.test.mjs, test/page.e2e.mjs
 - T6 · S10 · styles.css, src/modules/flavor/presentation/panels.js · tests: test/page.e2e.mjs
+- T7 · S11, S12, S13 · src/modules/flavor/presentation/, src/modules/closing/, src/modules/stage/presentation/can.js, styles.css · tests: test/page.e2e.mjs
+- T8 · S14, S15 · assets/can/, flavors.js, marca.html, marca.css · tests: test/page.e2e.mjs
 - T3 · S5, S6 · src/modules/shop/, src/modules/closing/ · tests: test/box.test.mjs, test/page.e2e.mjs
 - T4 · S7, S8 · fonts/, fonts.css, marca.html, marca.css · tests: test/static-budget.test.mjs, test/page.e2e.mjs, test/perf.e2e.mjs
 
@@ -53,3 +61,9 @@ perf: node --test --test-force-exit --test-concurrency=1 test/perf.e2e.mjs
 - L7 · ademas la lata todavia se siente falsa
 - L8 · una cosa en la que el kit falla mucho y es molesta por la UX, es que los botones cambien de lugar segun el contenido, es super molesto, porque tenes que reacomodarte por cada click.
 - L9 · 2026-12-24 · replaces: test/turn.test.mjs "the round starts on the title and ends on the empty stool @CEB-3-S3" and "the table comes near before the first rule and the wheel never goes back @CEB-3-S3" by the same tests without the zoom, which belongs to the camera now (test/camera.test.mjs @CEB-3-S9)
+- L10 · 2026-12-24 · siento que la lata gira al reves
+- L11 · 2026-12-24 · el scroll en la seccion de la ronda siento que es muy largo
+- L12 · 2026-12-24 · en Leé la letra chica. Está grande. no se puede cambir la lata, pasa lo mismo mas abajo, solo la primer seccion deja cambiar el sabor y no me convence
+- L13 · 2026-12-24 · ademas las etiquetas de las latas no siguen las reglamentaciones nacionales
+- L14 · 2026-12-24 · y te falto actualizar la marca de cebador
+- L15 · 2026-12-24 · test/page.e2e.mjs @CEB-3-S10 also clicks the flavor choosers beside the ingredients and in the closing

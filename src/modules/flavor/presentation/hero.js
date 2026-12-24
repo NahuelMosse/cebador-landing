@@ -1,5 +1,5 @@
-import { FLAVORS, ORDER } from '../../../../flavors.js';
-import { preloadOpen, preloadTilt, preloadTurn } from '../../stage/presentation/can.js';
+import { ORDER } from '../../../../flavors.js';
+import { preloadOpen, preloadTilt, preloadTurn, turnsFor } from '../../stage/presentation/can.js';
 
 const POP = .66;
 const clamp = v => Math.min(1, Math.max(0, v));
@@ -9,9 +9,9 @@ const $ = s => document.querySelector(s);
 const thing = (name, cls) => `<span class="cosa ${cls}"><img src="assets/foto/${name}.avif" alt="" draggable="false"></span>`;
 const around = k => `<div data-k="${k}">${thing(`muneco-${k}`, 'muneco')}${thing(k, 'entera')}${thing(`${k}-1`, 'trozo-a')}${thing(`${k}-2`, 'trozo-b')}</div>`;
 
-export function mountHero({ scene, reduced, onFlavor }) {
+export function mountHero({ scene, reduced, choosers, onFlavor }) {
   const html = document.documentElement, gsap = window.gsap, { can } = scene;
-  const canvas = $('#can'), things = $('#cosas'), burst = $('#chorro'), rail = $('#riel'), tab = $('#anilla'), order = $('#pedir'), chooser = $('.quien');
+  const canvas = $('#can'), things = $('#cosas'), burst = $('#chorro'), rail = $('#riel'), tab = $('#anilla'), order = $('#pedir');
   let flavor = html.dataset.flavor;
 
   function group(k) {
@@ -19,7 +19,6 @@ export function mountHero({ scene, reduced, onFlavor }) {
     return things.querySelector(`[data-k="${k}"]`);
   }
   group(flavor);
-  chooser.insertAdjacentHTML('beforeend', ORDER.map(k => `<label data-c="${k}"><input type="radio" name="sabor" value="${k}"${k === flavor ? ' checked' : ''}><img src="assets/foto/cara-${k}.avif" alt=""><span><b>${FLAVORS[k].name}</b><small>${FLAVORS[k].who}</small></span></label>`).join(''));
 
   function passCan(prev, next, dir) {
     const out = group(prev), into = group(next);
@@ -39,17 +38,17 @@ export function mountHero({ scene, reduced, onFlavor }) {
   function pick(next, dir = Math.sign(ORDER.indexOf(next) - ORDER.indexOf(flavor))) {
     if (next === flavor) return;
     const prev = flavor; flavor = next; html.dataset.flavor = next;
-    chooser.querySelector(`[value=${next}]`).checked = true;
+    choosers.show(next);
     preloadTurn(next); preloadTilt(next);
     if (html.dataset.can === 'open') close();
     onFlavor(next); passCan(prev, next, dir);
   }
   const step = dir => pick(ORDER[(ORDER.indexOf(flavor) + dir + ORDER.length) % ORDER.length], dir);
-  chooser.addEventListener('change', e => pick(e.target.value));
+  choosers.onChoose(k => pick(k));
 
   let swipe = null;
   canvas.addEventListener('pointerdown', e => { if (html.dataset.can === 'open' || !scene.isLow()) return; swipe = { x: e.clientX }; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener('pointermove', e => { if (!swipe) return; can.state.turn = (e.clientX - swipe.x) / canvas.offsetWidth * .5; can.draw(); });
+  canvas.addEventListener('pointermove', e => { if (!swipe) return; can.state.turn = Math.max(-.49, Math.min(.49, turnsFor(e.clientX - swipe.x, canvas))); can.draw(); });
   const drop = e => {
     if (!swipe) return;
     const dx = e.clientX - swipe.x; swipe = null;

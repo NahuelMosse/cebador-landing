@@ -122,7 +122,7 @@ svg{display:block;width:100%;height:100%;overflow:visible}
 .tam input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .tam label:has(:checked){background:var(--papel);color:var(--tinta);box-shadow:inset 0 0 0 3px var(--tinta)}
 
-.reglas{position:relative;height:calc((var(--pasos,5)*.85 + 1)*100svh)}
+.reglas{position:relative;height:calc((var(--pasos,5)*.45 + 1)*100svh)}
 .reglas .fija{position:sticky;top:0;height:100svh;overflow:clip;color:var(--papel)}
 .mesa{position:absolute;left:var(--marg);top:0;width:min(37vw,720px);height:100%}
 .regla{position:absolute;left:0;top:50%;width:100%;transform:translateY(calc(-50% + 34px));opacity:0;visibility:hidden;transition:opacity .22s,transform .55s var(--sale),visibility .22s}
@@ -160,11 +160,13 @@ h2.regla{font-size:min(6.6vw,15svh)}
 
 .letra{position:relative;height:100svh;min-height:600px;max-height:1200px;background:radial-gradient(60% 70% at 84% 40%,color-mix(in oklab,var(--claro) 58%,#fff),transparent),linear-gradient(var(--papel) 64%,color-mix(in oklab,var(--claro) 34%,#fff));padding:clamp(40px,7svh,80px) var(--marg);overflow:clip;display:flex;flex-direction:column;justify-content:space-between}
 .letra h2{font-size:clamp(24px,2.6vw,48px)}
-#ingredientes{font:400 min(7.35vw,17svh)/.98 Chango;letter-spacing:-.015em}
+#ingredientes{font:400 min(6.9vw,17svh)/.98 Chango;letter-spacing:-.015em}
 #ingredientes li{overflow:clip;padding-bottom:.16em;margin-bottom:-.12em}
 #ingredientes li:nth-child(3){color:var(--fuerte)}
 #ingredientes span{display:block;white-space:nowrap}
-.girar{--w:min(43vw,78svh);--centro:53%;position:absolute;right:calc(var(--marg)*.8);top:0;bottom:0;width:calc(var(--w)*.58)}
+#ingredientes small{display:inline-block;font-size:.3em;line-height:1.02;letter-spacing:0}
+.letra-pie{display:grid;justify-items:start;gap:clamp(12px,2.4svh,26px)}
+.girar{--w:min(41.5vw,78svh);--centro:53%;position:absolute;right:calc(var(--marg)*.8);top:0;bottom:0;width:calc(var(--w)*.58)}
 .girar>*,.girar::before{position:absolute}
 .girar::before{content:"";left:0;right:-8%;top:calc(var(--centro) + var(--w)*.44);height:calc(var(--w)*.1);border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.6),transparent)}
 #can2{left:50%;top:var(--centro);width:var(--w);height:auto;translate:-50% -51%;cursor:grab;touch-action:pan-y}
@@ -200,7 +202,7 @@ h2.regla{font-size:min(6.6vw,15svh)}
 .grilla button:active img{scale:.92}
 
 .otro{position:relative;height:100svh;min-height:600px;max-height:1200px;overflow:clip;background:radial-gradient(70% 80% at 34% 34%,color-mix(in oklab,var(--claro) 74%,#fff),var(--claro) 60%,color-mix(in oklab,var(--claro) 80%,var(--fuerte)))}
-.otro-foto{--p:min(1svh,.62vw);position:absolute;left:34vw;bottom:calc(var(--p)*9);width:0;height:0}
+.otro-foto{--p:min(1svh,.56vw);position:absolute;left:31vw;bottom:calc(var(--p)*9);width:0;height:0}
 .otro-foto>*{position:absolute;bottom:0;transform:translateX(-50%);transition:transform .7s var(--sale)}
 .otro-foto img{width:auto}
 .otro-mesa{left:0;width:calc(var(--p)*150);height:calc(var(--p)*26);bottom:calc(var(--p)*-14);border-radius:50%;background:url(assets/foto/mesa.avif) 50%/100% 100%;box-shadow:0 calc(var(--p)*4) 0 #14241a}
@@ -215,6 +217,14 @@ h2.regla{font-size:min(6.6vw,15svh)}
 .js .otro.visto h2 span{transform:none;opacity:1}
 .otro-elige{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:560px}
 .otro-elige .boton{min-height:84px;font-size:27px}
+.otro .quien{max-width:560px}
+@media (orientation:landscape){
+  .otro .quien label{flex:1 1 0;gap:4px;padding-right:6px}
+  .otro .quien img{width:46px}
+  .otro .quien b{font-size:clamp(15px,1.05vw,19px)}
+  .otro .quien small{display:none}
+}
+.otro .quien legend{margin-bottom:10px;font-weight:700}
 .gracias{background:var(--papel);color:var(--tinta)}
 .perro-txt{font-weight:700}
 .chau{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 var(--marg) 6svh;font:400 min(9vw,16svh)/.95 Chango;color:var(--papel);pointer-events:none}
@@ -316,7 +326,8 @@ h2.regla{font-size:min(6.6vw,15svh)}
   #ingredientes{font-size:9.1vw}
   .girar{--w:min(86vw,52svh);--centro:calc(var(--w)*.54);position:relative;right:auto;order:2;align-self:center;padding-top:calc(var(--w)*1.16)}
   .girar p{position:static;width:max-content;max-width:15em;margin:0 0 0 50%;translate:-50%;text-align:center}
-  .datos{order:3;font-size:17px}
+  .letra-pie{order:3;justify-items:stretch}
+  .datos{font-size:17px}
 
   .armar{grid-template-columns:1fr;gap:28px;padding-top:84px}
   .armar>*{min-width:0}
@@ -337,6 +348,10 @@ h2.regla{font-size:min(6.6vw,15svh)}
   .otro-elige .boton{min-height:64px;font-size:21px;padding:0}
   .pie{grid-template-columns:minmax(0,1fr)}
   .pie-marca{font-size:15.6vw}
+}
+@media (orientation:portrait) and (max-height:700px){
+  .otro-foto{--p:min(.42svh,1.02vw)}
+  .otro .quien legend,.perro-txt{display:none}
 }
 @media (max-width:360px){
   .marca span{display:none}

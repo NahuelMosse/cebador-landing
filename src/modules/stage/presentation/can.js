@@ -30,7 +30,9 @@ async function loadFrame(flavor, set, i) {
 }
 
 const preload = (flavor, set, width) => framesOf(flavor).jobs[set] ??= pool(turnOrder(COUNT[set]), i => loadFrame(flavor, set, i), width);
+const frameOf = turn => ((Math.round(turn * COUNT.turn) % COUNT.turn) + COUNT.turn) % COUNT.turn;
 export const preloadTurn = flavor => preload(flavor, 'turn', 2);
+export const loadTurn = (flavor, turn) => loadFrame(flavor, 'turn', frameOf(turn));
 /* Los bitmaps ocupan memoria de verdad: quedan solo los del sabor en uso. */
 export function preloadTilt(flavor) {
   for (const [other, frames] of Object.entries(cache)) if (other !== flavor && frames.jobs.tilt) { frames.tilt = empty('tilt'); delete frames.jobs.tilt; }
@@ -61,6 +63,9 @@ function nearest(list, i, wrap) {
   return null;
 }
 
+/* La etiqueta sigue al dedo: los cuadros avanzan hacia la izquierda y la lata ocupa 66 de los 125 mm del lienzo. */
+export const turnsFor = (dx, canvas) => -dx / canvas.offsetWidth * 125 / (Math.PI * 66);
+
 export function createCan(canvas, flavor) {
   const ctx = canvas.getContext('2d'), state = { flavor, turn: 0, open: 0, tilt: 0 };
   let drawn = null;
@@ -68,7 +73,7 @@ export function createCan(canvas, flavor) {
     const { turn, tilt, open } = framesOf(state.flavor);
     if (state.tilt > .01) return nearest(tilt, Math.round(state.tilt * (COUNT.tilt - 1)), false) || nearest(turn, 0, true);
     if (state.open > .01) return nearest(open, Math.round(state.open * (COUNT.open - 1)), false) || nearest(turn, 0, true);
-    return nearest(turn, ((Math.round(state.turn * COUNT.turn) % COUNT.turn) + COUNT.turn) % COUNT.turn, true);
+    return nearest(turn, frameOf(state.turn), true);
   }
   function draw() {
     const im = pick();

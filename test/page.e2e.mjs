@@ -46,6 +46,69 @@ for (const [name, size] of Object.entries({ DESK, LAPTOP })) {
   });
 }
 
+// The turn frames each canvas paints, in order.
+const watchFrames = page => page.evaluate(() => {
+  window.drawn = [];
+  const draw = CanvasRenderingContext2D.prototype.drawImage;
+  CanvasRenderingContext2D.prototype.drawImage = function (im, ...rest) { const [, k, n] = /turn\/(\w+)-(\d+)/.exec(im.src ?? '') ?? []; if (n) { window.drawn.push(+n); window.shown = { ...window.shown, [this.canvas.id]: k }; } return draw.call(this, im, ...rest); };
+});
+
+// Turn frames count up as the label moves to the left: 1 to 17 is left of the front, 19 to 35 is right of it.
+test('the can turns to the side it is dragged to, and keeps going that way when let go @CEB-3-S11', async t => {
+  const { page } = await open(t, DESK);
+  await page.waitForTimeout(4000);
+  await watchFrames(page);
+  const box = await page.locator('#can').boundingBox(), x = box.x + box.width / 2, y = box.y + box.height / 2;
+  for (const side of [1, -1]) {
+    await page.evaluate(() => { window.drawn.length = 0; });
+    await page.mouse.move(x, y); await page.mouse.down();
+    await page.mouse.move(x + side * box.width * .25, y, { steps: 8 });
+    const held = await page.evaluate(() => window.drawn.at(-1));
+    assert.ok(side > 0 ? held > 18 : held > 0 && held < 18, `dragged ${side > 0 ? 'right' : 'left'}, frame ${held}`);
+    await page.mouse.up(); await page.waitForTimeout(1500);
+    const frames = await page.evaluate(() => window.drawn.filter(n => n !== 0)), back = frames.filter((n, i) => i && (n - frames[i - 1]) * side > 0);
+    assert.deepEqual(back, [], `frames ${frames.join(' ')}`);
+  }
+});
+
+test('the can of the ingredients turns to the side it is dragged to @CEB-3-S11', async t => {
+  const { page } = await open(t, DESK);
+  await jump(page, 'letra'); await page.waitForTimeout(4000);
+  await watchFrames(page);
+  const box = await page.locator('#can2').boundingBox(), x = box.x + box.width / 2, y = box.y + box.height / 2;
+  for (const side of [1, -1]) {
+    await page.evaluate(() => { window.drawn.length = 0; });
+    await page.mouse.move(x, y); await page.mouse.down();
+    await page.mouse.move(x + side * box.width * .12, y, { steps: 6 });
+    const frames = await page.evaluate(() => [...window.drawn]);
+    assert.ok((frames.at(-1) - frames[0]) * side < 0, `dragged ${side > 0 ? 'right' : 'left'}, frames ${frames.join(' ')}`);
+    await page.mouse.move(x + side * box.width * .12, y); await page.waitForTimeout(150); await page.mouse.up(); await page.waitForTimeout(1200);
+  }
+});
+
+test('going round the table takes at most three and a half screens @CEB-3-S12', async t => {
+  for (const size of [DESK, LAPTOP, PHONE, SMALL]) {
+    const { page } = await open(t, size);
+    assert.ok(await page.evaluate(() => document.querySelector('.reglas').offsetHeight / innerHeight) <= 3.5, JSON.stringify(size));
+  }
+});
+
+test('the flavor is changed wherever there is a can, and every can agrees @CEB-3-S13', async t => {
+  const { page } = await open(t, PHONE);
+  await watchFrames(page);
+  const height = () => page.evaluate(() => document.body.scrollHeight), before = await height();
+  for (const [id, k, word] of [['letra', 'pomelo', /pomelo/i], ['otro', 'maracuya', /maracuyá/i], ['letra', 'menta', /lima/i]]) {
+    await jump(page, id); await page.waitForTimeout(500);
+    await page.locator(`#${id} .quien label`).filter({ has: page.locator(`[value=${k}]`) }).click();
+    await page.waitForFunction(k => document.querySelector('#otraLata').src.includes(k), k);
+    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('.quien :checked')].map(i => i.value)), [k, k, k]);
+    assert.match(await page.locator('#ingredientes').innerText(), word);
+    await jump(page, 'letra');
+    await page.waitForFunction(k => window.shown?.can2 === k, k);
+    assert.equal(await height(), before);
+  }
+});
+
 test('sliding the tab opens the can and offers the box, and it closes again @CEB-3-S2', async t => {
   const { page } = await open(t, PHONE);
   const rail = await page.locator('#riel').boundingBox(), height = await page.evaluate(() => document.body.scrollHeight);
@@ -114,7 +177,7 @@ for (const [name, size] of Object.entries({ DESK, LAPTOP, PHONE, SMALL })) {
       await target.click(); await page.waitForTimeout(350);
       assert.deepEqual(await places(page, scope), before, `${scope} after ${target}`);
     }
-    for (const i of [0, 2, 1]) await still('main', page.locator('.quien label').nth(i));
+    for (const id of ['inicio', 'letra', 'otro']) for (const i of [0, 2, 1]) await still('main', page.locator(`#${id} .quien label`).nth(i));
     for (const i of [1, 2, 0]) await still('#ronda', page.locator('#boxSizes label').nth(i));
     for (const i of [0, 1, 2]) await still('#ronda', page.locator('#fill button').nth(i));
     await still('#ronda', page.locator('#grid button').first());
