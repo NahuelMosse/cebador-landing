@@ -28,13 +28,20 @@
 <button class="caja-btn" id="cartBtn" type="button" aria-haspopup="dialog">Tu caja <b id="cartN">0</b></button>
 
 <main id="contenido">
+  <div class="viaje">
+  <div class="escena" id="escena">
+    <div class="mundo" id="mundo">
+      <i class="canto"></i><i class="tabla"></i>
+      <div class="rueda" id="rueda" aria-hidden="true"></div>
+      <i class="sombra"></i>
+      <canvas class="lata" id="can" width="950" height="1450" tabindex="0" role="img" aria-label="Lata de Cebador. Con las flechas cambiás de sabor"></canvas>
+      <img class="chorro" id="chorro" src="assets/foto/chorro.avif" alt="">
+      <div id="cosas" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="encima">
   <section class="hero" id="inicio" aria-labelledby="h1">
     <h1 id="h1"><span class="ln"><i>No digas</i></span> <span class="ln"><i>gracias.</i></span></h1>
-    <div class="stage" id="stage">
-      <div class="gente" aria-hidden="true"></div>
-      <canvas class="lata" id="can" width="760" height="1160" tabindex="0" role="img" aria-label="Lata de Cebador. Con las flechas cambiás de sabor"></canvas>
-      <div class="manos" aria-hidden="true"></div>
-    </div>
     <div class="dock">
       <p class="bajada">Mate frío con gas, en lata. En la ronda, el que dice gracias no toma más.</p>
       <fieldset class="quien"><legend class="sr">Elegí un sabor</legend></fieldset>
@@ -52,8 +59,6 @@
 
   <section class="reglas" id="reglas" aria-labelledby="hReglas">
     <div class="fija">
-      <div class="rueda" id="rueda" aria-hidden="true"><svg><use href="assets/art/ronda.svg#d"/></svg></div>
-      <img class="turno" id="turno" src="assets/can/top/menta.webp" alt="" width="300" height="300">
       <div class="mesa">
         <h2 id="hReglas" class="regla">Las reglas de la ronda</h2>
         <ol id="lista">
@@ -67,6 +72,9 @@
     </div>
   </section>
 
+  </div>
+  </div>
+
   <section class="sabores" id="sabores" aria-labelledby="hSab">
     <h2 id="hSab" class="sr">Los tres sabores</h2>
   </section>
@@ -75,7 +83,8 @@
     <h2 id="hLetra">Leé la letra chica. Está grande.</h2>
     <ul id="ingredientes" aria-live="polite"></ul>
     <div class="girar">
-      <canvas id="can2" width="760" height="1160" tabindex="0" role="slider" aria-label="Girar la lata" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"></canvas>
+      <canvas id="can2" width="950" height="1450" tabindex="0" role="slider" aria-label="Girar la lata" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"></canvas>
+      <img class="l-entera" alt="" loading="lazy"><img class="l-trozo" alt="" loading="lazy">
       <p>Girala: atrás dice lo mismo, pero chiquito.</p>
     </div>
     <p class="datos">355 ml. Con cafeína, como todo mate. Sin azúcar agregada.</p>
@@ -94,11 +103,17 @@
   </section>
 
   <section class="otro" id="otro" aria-labelledby="hOtro">
-    <h2 id="hOtro"><span>¿Otro?</span></h2>
-    <a class="mano dale" href="#ronda"><svg viewBox="0 0 1550 605" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><use href="assets/art/recibe.svg#d"/></svg><span class="boton">Dale</span></a>
-    <button class="mano gracias" id="gracias" type="button"><svg viewBox="0 0 1152 1137" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="assets/art/gracias.svg#d"/></svg><span class="boton">Gracias</span></button>
-    <svg class="perro" aria-hidden="true"><use href="assets/art/perro.svg#d"/></svg>
-    <p class="perro-txt">A él no le toca nunca. Igual espera.</p>
+    <div class="otro-foto" aria-hidden="true">
+      <i class="otro-mesa"></i>
+      <img class="o-lucha" src="assets/foto/muneco-pomelo.avif" alt="" loading="lazy"><img class="o-tobi" src="assets/foto/muneco-maracuya.avif" alt="" loading="lazy">
+      <img class="o-lata" id="otraLata" src="assets/can/turn/menta-00.avif" alt="" loading="lazy">
+      <img class="o-don" src="assets/foto/muneco-menta.avif" alt="" loading="lazy"><img class="o-perro" src="assets/foto/perro.avif" alt="" loading="lazy">
+    </div>
+    <div class="otro-txt">
+      <h2 id="hOtro"><span>¿Otro?</span></h2>
+      <div class="otro-elige"><a class="boton dale" href="#ronda">Dale</a><button class="boton gracias" id="gracias" type="button">Gracias</button></div>
+      <p class="perro-txt">Al perro no le toca nunca. Igual espera.</p>
+    </div>
     <p class="chau" id="chau" role="status"></p>
   </section>
 </main>
@@ -112,10 +127,10 @@
 <dialog class="hoja" id="cart" aria-labelledby="cartT">
   <div class="hoja-hd"><h2 id="cartT">Tu caja</h2><button id="cartX" type="button" class="cerrar">Cerrar</button></div>
   <ul id="lines"></ul>
-  <div class="vacia" id="empty"><svg aria-hidden="true"><use href="assets/art/perro.svg#d"/></svg><p>No hay nada. El perro tampoco entiende.</p><a class="boton" href="#ronda" id="emptyGo">Armá tu ronda</a></div>
+  <div class="vacia" id="empty"><img src="assets/foto/perro.avif" alt="" loading="lazy"><p>No hay nada. El perro tampoco entiende.</p><a class="boton" href="#ronda" id="emptyGo">Armá tu ronda</a></div>
   <div class="hoja-ft" id="cartFt"><p><span>Total</span><b id="total"></b></p><button class="boton" id="checkout" type="button">Pedir la caja</button></div>
   <p class="hecho" id="done" role="status"></p>
-  <svg aria-hidden="true"><use href="assets/art/caras.svg#menta"/></svg>
+  <img src="assets/foto/muneco-menta.avif" alt="" loading="lazy">
 </dialog>
 
 <script src="vendor/gsap.min.js"></script>

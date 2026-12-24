@@ -25,8 +25,9 @@ python -m http.server 8000
 
 ## Cómo se hizo
 
-- **Dibujos**: generados con el modelo de imágenes de Codex a partir de una dirección propia (serigrafía porteña de los sesenta, media cara al sol y media a la sombra), vectorizados con vtracer y retocados.
-- **Lata**: modelo 3D propio en Blender (Cycles) con las medidas de una lata de 355 ml. Son 48 cuadros de giro y 24 de apertura por sabor, en WebP.
+- **Lata**: modelo 3D propio en Blender (Cycles) con las medidas de una lata de 355 ml, tinta metalizada, gotas y reflejos de un estudio fotográfico real. Por sabor son 36 cuadros de giro, 20 de cámara (de la mesa a mirarla desde arriba) y 24 de apertura, en AVIF.
+- **Fruta, muñecos, mesa y cajón**: imágenes generadas con el modelo de imágenes de Codex a partir de una dirección propia (muñecos de madera pintada, media cara al sol y media a la sombra) y recortadas.
+- **Escena**: la lata, la mesa y la gente comparten una sola cámara medida en milímetros, que sube con el scroll.
 - **Movimiento**: GSAP y Lenis, más JavaScript propio.
 
 ## Pruebas
@@ -41,8 +42,9 @@ KIT_PLAYWRIGHT_ROOT=<carpeta con playwright> AXE_PATH=<axe.min.js> APP_URL=http:
 | Parte | Origen | Licencia |
 |---|---|---|
 | HTML, CSS, JS y tests | Propio | MIT (`LICENSE`) |
-| Lata, dibujos, símbolo y nombre (`assets/`) | Propios, ver "Cómo se hizo" | Todos los derechos reservados |
+| Lata, imágenes, símbolo y nombre (`assets/`) | Propios, ver "Cómo se hizo" | Todos los derechos reservados |
 | Chango (`fonts/`) | Fontstage | SIL OFL 1.1 (`fonts/OFL-Chango.txt`) |
 | Archivo (`fonts/`) | The Archivo Project Authors | SIL OFL 1.1 (`fonts/OFL-Archivo.txt`) |
+| Luz de estudio usada en el render (*Photo Studio Loft Hall*) | Poly Haven | CC0 |
 | GSAP 3.12.5 (`vendor/`) | GreenSock | [Licencia estándar de GSAP](https://gsap.com/standard-license), sin cargo |
 | Lenis 1.1.18 (`vendor/`) | darkroom.engineering | MIT |

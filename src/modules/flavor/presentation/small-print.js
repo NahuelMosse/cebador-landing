@@ -1,13 +1,15 @@
 import { FLAVORS } from '../../../../flavors.js';
 import { createCan, preloadTurn } from '../../stage/presentation/can.js';
 
-const BACK = .5;
+const BACK = 25 / 36;
 
 export function mountSmallPrint({ current, reduced }) {
   const gsap = window.gsap, list = document.querySelector('#ingredientes'), canvas = document.querySelector('#can2'), can = createCan(canvas, current);
+  const whole = document.querySelector('.l-entera'), piece = document.querySelector('.l-trozo');
   let drag = null, speed = 0, touched = false, near = false;
 
   function write(k) {
+    whole.src = `assets/foto/${k}.avif`; piece.src = `assets/foto/${k}-1.avif`;
     list.innerHTML = FLAVORS[k].list.map(x => `<li><span>${x}</span></li>`).join('');
     if (!reduced) gsap.from(list.querySelectorAll('span'), { yPercent: 105, duration: .6, stagger: .06, ease: 'power4.out' });
   }
@@ -28,7 +30,7 @@ export function mountSmallPrint({ current, reduced }) {
     preloadTurn(can.state.flavor).then(() => { if (touched) return; if (reduced) turnTo(BACK); else spin(BACK, 1.4, 'power2.inOut'); });
   }, { threshold: .45 }).observe(canvas);
 
-  const fetchTurn = () => preloadTurn(can.state.flavor).then(can.draw);
+  const fetchTurn = () => { can.draw(); preloadTurn(can.state.flavor).then(can.draw); };
   new IntersectionObserver(([entry], watch) => {
     if (!entry.isIntersecting) return;
     watch.disconnect(); near = true; fetchTurn();

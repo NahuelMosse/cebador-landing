@@ -1,4 +1,5 @@
-import { preloadOpen, preloadReady, preloadTurn } from './src/modules/stage/presentation/can.js';
+import { preloadCalmly, preloadReady, preloadTilt } from './src/modules/stage/presentation/can.js';
+import { mountScene } from './src/modules/stage/presentation/scene.js';
 import { showProgress, leave } from './src/modules/loader/presentation/loader.js';
 import { mountHero } from './src/modules/flavor/presentation/hero.js';
 import { mountPanels } from './src/modules/flavor/presentation/panels.js';
@@ -14,14 +15,14 @@ const THEME = { pomelo: '#ff6f61', menta: '#3fd68f', maracuya: '#ffb800' };
 
 const shop = mountShop({ reduced, current });
 const print = mountSmallPrint({ reduced, current });
-const hero = mountHero({ reduced, onFlavor });
-const panels = mountPanels({ current, onPick: hero.pick, onAdd: (k, button) => shop.add([k], button) });
+const hero = mountHero({ scene: mountScene({ flavor: current, reduced }), reduced, onFlavor });
+mountPanels({ onAdd: (k, button) => shop.add([k], button) });
 mountRonda({ reduced });
 mountClosing();
 
 function onFlavor(k) {
-  panels.show(k); print.show(k); shop.setFlavor(k);
-  document.querySelector('#turno').src = `assets/can/top/${k}.webp`;
+  print.show(k); shop.setFlavor(k);
+  document.querySelector('#otraLata').src = `assets/can/turn/${k}-00.avif`;
   document.querySelector('meta[name=theme-color]').content = THEME[k];
 }
 
@@ -31,11 +32,11 @@ if (!reduced) {
 }
 
 const seen = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); seen.unobserve(e.target); } }), { threshold: .3 });
-document.querySelectorAll('main > section:not(.reglas)').forEach(s => seen.observe(s));
+document.querySelectorAll('main > section').forEach(s => seen.observe(s));
 
 const ready = Promise.all([preloadReady(current, { still: reduced, onFrame: showProgress }), document.fonts.ready]);
 await Promise.race([ready, new Promise(done => setTimeout(done, 8000))]);
 hero.draw();
 await leave({ reduced });
 const later = window.requestIdleCallback ?? (run => setTimeout(run, 1200));
-later(() => { preloadTurn(current); preloadOpen(current); });
+if (!reduced) later(async () => { await preloadTilt(current); preloadCalmly(current); });

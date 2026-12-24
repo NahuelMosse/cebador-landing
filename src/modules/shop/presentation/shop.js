@@ -60,7 +60,7 @@ function mountHeroOrder({ current, add }) {
 function mountCrate({ reduced, add }) {
   const gsap = window.gsap, grid = $('#grid');
   let box = resizeBox(MIX, SIZES[0]);
-  const top = k => `assets/can/top/${k}.webp`;
+  const top = k => `assets/can/top/${k}.avif`;
   const label = (k, i) => `Lata ${i + 1}, ${nameOf(k)}. Cambiar sabor`;
 
   function renderPrice() {

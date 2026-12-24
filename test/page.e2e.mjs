@@ -57,6 +57,9 @@ test('sliding the tab opens the can and offers the box, and it closes again @CEB
   await page.mouse.move(rail.x + rail.width * .95, rail.y + 28, { steps: 12 }); await page.mouse.up();
   await page.locator('#pedir:not([inert])').waitFor();
   assert.equal(await page.evaluate(() => document.body.scrollHeight), height, 'opening the can does not change the height of the page');
+  // A lifted finger leaves no hover; and a click on a moving button makes Playwright scroll, which closes the can.
+  await page.mouse.move(5, 5);
+  await page.waitForFunction(() => !document.querySelector('#pedir').getAnimations({ subtree: true }).length);
   await page.click('#heroAdd');
   await page.locator('#cart[open]').waitFor();
   assert.match(await page.locator('#lines').innerText(), /6 de menta/i);
@@ -94,6 +97,29 @@ test('a mixed box goes to the cart with its price, and is ordered @CEB-3-S6', as
   await page.click('#checkout');
   await page.waitForFunction(() => document.querySelector('#done').textContent.trim().length > 0);
 });
+
+/* Lugar y medida de cada control visible de una parte, para comparar antes y después de un clic. */
+const places = (page, scope) => page.evaluate(scope => [...document.querySelectorAll(`${scope} :is(button, a, label, [role=slider])`)].filter(el => !el.closest('[inert],dialog,#grid') && el.offsetWidth).map((el, i) => {
+  const { x, y, width, height } = el.getBoundingClientRect();
+  return `${i} ${el.id || el.className || el.tagName}: ${[x, y + scrollY, width, height].map(n => Math.round(n)).join(' ')}`;
+}), scope);
+
+for (const [name, size] of Object.entries({ DESK, LAPTOP, PHONE, SMALL })) {
+  test(`no control moves because of a click at ${name} @CEB-3-S10`, async t => {
+    const { page } = await open(t, size, { reduced: true });
+    async function still(scope, target) {
+      await target.hover(); await page.waitForTimeout(400); // the lift under the pointer is not the click's
+      const before = await places(page, scope);
+      assert.ok(before.length > 0, scope);
+      await target.click(); await page.waitForTimeout(350);
+      assert.deepEqual(await places(page, scope), before, `${scope} after ${target}`);
+    }
+    for (const i of [0, 2, 1]) await still('main', page.locator('.quien label').nth(i));
+    for (const i of [1, 2, 0]) await still('#ronda', page.locator('#boxSizes label').nth(i));
+    for (const i of [0, 1, 2]) await still('#ronda', page.locator('#fill button').nth(i));
+    await still('#ronda', page.locator('#grid button').first());
+  });
+}
 
 test('saying gracias ends the round @CEB-3-S5', async t => {
   const { page } = await open(t, PHONE);
