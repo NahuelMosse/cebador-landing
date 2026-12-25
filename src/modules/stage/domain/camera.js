@@ -14,7 +14,7 @@ export function elevation({ rise = 0, open = 0 }) {
 /* Dónde queda el centro de la lata y cuántos píxeles mide un milímetro, en la portada (low) y sobre la mesa (high). */
 export function framing({ width, height, narrow }) {
   if (narrow) {
-    const top = 92 + Math.min(width * .159, height * .15) * 1.8, bottom = height - 300, low = Math.max(bottom - top, 170) / CAN;
+    const short = height <= 700, top = (short ? 72 : 92) + Math.min(width * (short ? .15 : .159), height * .15) * 1.8, bottom = height - (short ? 254 : 300), low = Math.max(bottom - top, 150) / CAN;
     return { low: { x: width * .6, y: bottom - CAN / 2 * low, mm: low }, high: { x: width / 2, y: height * .34, mm: Math.min(width * .93, height * .54) / ROUND } };
   }
   const low = Math.min(height * .84, width * .46) / CAN;

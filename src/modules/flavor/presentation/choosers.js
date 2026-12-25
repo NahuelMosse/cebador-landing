@@ -1,6 +1,6 @@
 import { FLAVORS, ORDER } from '../../../../flavors.js';
 
-const choice = (k, name, on) => `<label data-c="${k}"><input type="radio" name="${name}" value="${k}"${on ? ' checked' : ''}><img src="assets/foto/cara-${k}.avif" alt=""><span><b>${FLAVORS[k].name}</b><small>${FLAVORS[k].who}</small></span></label>`;
+const choice = (k, name, on) => `<label data-c="${k}"><input type="radio" name="${name}" value="${k}"${on ? ' checked' : ''}><img src="assets/foto/parado-${k}.avif" alt=""><span><b>${FLAVORS[k].name}</b><small>${FLAVORS[k].who}</small></span></label>`;
 
 /* El mismo selector donde se ve la lata: elegir en uno marca los demás. */
 export function mountChoosers({ current }) {

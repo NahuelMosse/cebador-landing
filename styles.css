@@ -94,15 +94,16 @@ svg{display:block;width:100%;height:100%;overflow:visible}
 .js[data-entra] .ln+.ln i{transition-delay:.4s}
 .dock{position:absolute;left:var(--marg);bottom:clamp(24px,5svh,56px);width:min(40vw,740px);display:grid;gap:clamp(14px,2.4svh,26px)}
 .bajada{font-size:clamp(18px,1.5vw,28px);line-height:1.32;font-weight:600;max-width:27em;text-wrap:pretty}
-.quien{display:flex;gap:10px}
-.quien label{position:relative;flex:1 1 auto;display:flex;align-items:center;gap:10px;min-height:clamp(76px,9svh,92px);padding:6px 14px 6px 8px;border-radius:20px;cursor:pointer;background:var(--claro);box-shadow:inset 0 0 0 3px var(--tinta);overflow:clip;transition:transform .35s var(--sale),background-color .25s,color .25s}
+.quien{--alto:clamp(104px,12.6svh,128px);display:flex;gap:10px;padding-top:calc(var(--alto)*.36)}
+.quien label{position:relative;flex:1 1 auto;display:flex;align-items:center;gap:10px;min-height:clamp(76px,9svh,92px);padding:6px 14px 6px 8px;border-radius:20px;cursor:pointer;background:var(--claro);box-shadow:inset 0 0 0 3px var(--tinta);transition:transform .35s var(--sale),background-color .25s,color .25s}
 .quien label:active{transform:scale(.96)}
 .quien input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .quien label:has(:focus-visible),.tam label:has(:focus-visible){outline:4px solid var(--tinta);outline-offset:4px}
-.quien img{width:58px;height:clamp(66px,8.2svh,82px);object-fit:cover;object-position:50% 0;flex:none;align-self:end;margin-bottom:-6px;transform-origin:50% 100%;transition:transform .5s var(--sale)}
+.quien img{width:auto;height:var(--alto);flex:none;align-self:end;margin:calc(var(--alto)*-1) 0 0 4px;transform-origin:50% 100%;transition:transform .5s var(--sale)}
 .quien span{display:grid;line-height:1.1}
 .quien b{font:400 clamp(18px,1.25vw,24px)/1.1 Chango}
 .quien small{font-size:clamp(14px,.9vw,17px);font-weight:600;white-space:nowrap}
+.quien [data-c=maracuya] img{height:calc(var(--alto)*.88)}
 .quien label:has(:checked){background:var(--papel)}
 .riel{--q:0;position:relative;height:84px;border-radius:84px;background:var(--tinta);color:var(--papel);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .riel::before{content:"";position:absolute;inset:0 auto 0 0;width:calc(158px + (100% - 158px)*var(--q));border-radius:84px;background:var(--fuerte)}
@@ -219,10 +220,9 @@ h2.regla{font-size:min(6.6vw,15svh)}
 .js .otro.visto h2 span{transform:none;opacity:1}
 .otro-elige{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:560px}
 .otro-elige .boton{min-height:84px;font-size:27px}
-.otro .quien{max-width:560px}
+.otro .quien{--alto:102px;max-width:560px}
 @media (orientation:landscape){
-  .otro .quien label{flex:1 1 0;gap:4px;padding-right:6px}
-  .otro .quien img{width:46px}
+  .otro .quien label{flex:1 1 auto;gap:6px;padding:6px 10px 6px 4px}
   .otro .quien b{font-size:clamp(15px,1.05vw,19px)}
   .otro .quien small{display:none}
 }
@@ -269,7 +269,7 @@ h2.regla{font-size:min(6.6vw,15svh)}
   .nav nav a:hover,.pie a:hover{background-size:100% 3px}
   .caja-btn:hover{transform:rotate(-2deg) scale(1.04)}
   .quien label:hover{transform:translateY(-5px) rotate(-1deg)}
-  .quien label:hover img,.quien :checked~img{transform:scale(1.12)}
+  .quien label:hover img,.quien :checked~img{transform:scale(1.08)}
   .riel:hover .anilla{transform:translateX(5px)}
   .tam label:hover{transform:rotate(-8deg)}
   .gusto:hover .g-lata{transform:translate(-50%,-53%) rotate(-5deg)}
@@ -292,11 +292,11 @@ h2.regla{font-size:min(6.6vw,15svh)}
   .trozo-a{--x:-26;--z:62;--h:19}
   .trozo-b{display:none}
   .rueda{--base:180deg}
-  .dock{left:0;right:0;bottom:0;width:auto;height:272px;padding:16px var(--marg) 18px;background:var(--tinta);color:var(--papel);gap:12px;align-content:space-between}
+  .dock{left:0;right:0;bottom:0;width:auto;height:284px;padding:14px var(--marg) 18px;background:var(--tinta);color:var(--papel);gap:12px;align-content:space-between}
   .bajada{font-size:17px}
-  .quien{gap:6px}
-  .quien label{flex:1;flex-direction:column;justify-content:end;min-width:0;height:72px;min-height:0;padding:4px 0 8px;gap:2px;color:var(--tinta);border-radius:16px}
-  .quien img{width:46px;height:44px;margin:0;align-self:center}
+  .quien,.otro .quien{--alto:72px;gap:6px;padding-top:32px}
+  .quien label{flex:1;flex-direction:column;justify-content:end;min-width:0;height:62px;min-height:0;padding:0 0 7px;gap:2px;color:var(--tinta);border-radius:16px}
+  .quien img{margin-left:0;align-self:center}
   .quien b{font-size:14px}
   .quien small{display:none}
   .riel{height:72px;background:var(--papel);color:var(--tinta)}
@@ -348,14 +348,26 @@ h2.regla{font-size:min(6.6vw,15svh)}
   .o-lucha{left:calc(var(--p)*-37);height:calc(var(--p)*45)}
   .o-don{left:calc(var(--p)*-28)}
   .o-tobi{left:calc(var(--p)*36);height:calc(var(--p)*35)}
-  .otro-foto{--p:min(.6svh,1.02vw);left:50%;bottom:calc(var(--p)*13)}
+  .otro-foto{--p:min(.55svh,.94vw);left:50%;bottom:calc(var(--p)*13)}
   .otro-txt{left:var(--marg);width:auto;top:84px;transform:none;gap:18px}
   .otro h2{font-size:min(20vw,17svh)}
   .otro-elige .boton{min-height:64px;font-size:21px;padding:0}
   .pie{grid-template-columns:minmax(0,1fr)}
   .pie-marca{font-size:15.6vw}
 }
+@media (orientation:landscape) and (max-height:720px){
+  .hero h1{top:84px;font-size:min(8.4vw,16.5svh)}
+  .quien{--alto:92px;padding-top:28px}
+  .quien label{min-height:68px}
+}
 @media (orientation:portrait) and (max-height:700px){
+  .quien,.otro .quien{--alto:58px;padding-top:24px}
+  .quien label{height:54px}
+  .bajada{font-size:16px;line-height:1.25}
+  .riel{height:64px}.anilla{top:2px}
+  .escena,.hero{min-height:540px}.encima{margin-top:min(-540px,-100svh)}
+  .hero h1{top:66px;font-size:15vw}
+  .dock{height:238px;padding:12px var(--marg) 14px;gap:8px}
   .otro-foto{--p:min(.42svh,1.02vw)}
   .otro .quien legend,.perro-txt{display:none}
 }
@@ -364,5 +376,5 @@ h2.regla{font-size:min(6.6vw,15svh)}
   .gusto .boton{padding:0 16px;font-size:18px}
   .riel-txt{inset:0 16px 0 134px;font-size:16px}
   .riel-txt::after{display:none}
-  .quien label{justify-content:center;padding:0 4px}.quien b{font-size:12px}.pedir .tam label{width:44px}}
+  .quien b{font-size:12px}.pedir .tam label{width:44px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .ln i,.js .otro h2 span{transform:none;opacity:1}}
