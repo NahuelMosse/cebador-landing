@@ -21,7 +21,8 @@ not_read: none (no attachments or links)
 - S13 · "no se puede cambir la lata, pasa lo mismo mas abajo": the flavor is changed wherever there is a can, and the page, every can and every chooser agree
 - S14 · "las etiquetas de las latas no siguen las reglamentaciones nacionales": each label carries the caffeine legend at the top of the front, the name of the product, the net content, the ingredients, the nutrition table, the maker, the registrations and the lot; no claim the law forbids beside that legend · checked by eye on the drawn labels
 - S15 · "y te falto actualizar la marca de cebador": the brand sheet shows the wooden figures beside their printed faces, the unrolled label and the rules of the table · tests: @CEB-3-S8
-- CEB-3-ASM-03 · Ley 27.642 bans cartoons and mascots on a package with a warning legend; the three characters are adults and stay on the can, as the brand is fictional. A real launch needs a lawyer's reading · S14
+- S16 · "el nene siento que rompe el arte [...] en algunas partes su imagen esta recortada": the woman, the man and the boy are drawn with the same rules, and each one is seen whole in the first screen, the closing and the brand sheet
+- CEB-3-ASM-03 · Ley 27.642 bans cartoons and mascots on a package with a warning legend; the woman, the man and the boy stay on the can, as the brand is fictional. A real launch needs a lawyer's reading · S14
 - CEB-3-ASM-01 · the brand is still fictional and says so in the footer, the brand sheet and the README · S8
 - CEB-3-ASM-02 · the city tabs, the shops, the newsletter and the reviews are gone: they were invented data that told nothing about the brand · S1
 
@@ -33,6 +34,7 @@ not_read: none (no attachments or links)
 - T6 · S10 · styles.css, src/modules/flavor/presentation/panels.js · tests: test/page.e2e.mjs
 - T7 · S11, S12, S13 · src/modules/flavor/presentation/, src/modules/closing/, src/modules/stage/presentation/can.js, styles.css · tests: test/page.e2e.mjs
 - T8 · S14, S15 · assets/can/, flavors.js, marca.html, marca.css · tests: test/page.e2e.mjs
+- T9 · S16 · assets/foto/, assets/art/caras.svg, assets/can/, styles.css, marca.css · tests: test/page.e2e.mjs
 - T3 · S5, S6 · src/modules/shop/, src/modules/closing/ · tests: test/box.test.mjs, test/page.e2e.mjs
 - T4 · S7, S8 · fonts/, fonts.css, marca.html, marca.css · tests: test/static-budget.test.mjs, test/page.e2e.mjs, test/perf.e2e.mjs
 
@@ -67,3 +69,5 @@ perf: node --test --test-force-exit --test-concurrency=1 test/perf.e2e.mjs
 - L13 · 2026-12-24 · ademas las etiquetas de las latas no siguen las reglamentaciones nacionales
 - L14 · 2026-12-24 · y te falto actualizar la marca de cebador
 - L15 · 2026-12-24 · test/page.e2e.mjs @CEB-3-S10 also clicks the flavor choosers beside the ingredients and in the closing
+- L16 · 2026-12-25 · de cebador te marco que el nene siento que rompe el arte, es raro, parece como que no cumple las reglas del arte que adoptaste, ademas en algunas partes su imagen esta recortada
+- L17 · 2026-12-25 · me gustaba que sea mujer, hombre y nene, este no es nene, es muy parecido al verde la verdad

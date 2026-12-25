@@ -184,6 +184,29 @@ for (const [name, size] of Object.entries({ DESK, LAPTOP, PHONE, SMALL })) {
   });
 }
 
+for (const [name, size] of Object.entries({ DESK, LAPTOP, PHONE, SMALL })) {
+  test(`every character is seen whole at ${name} @CEB-3-S16`, async t => {
+    const cut = (page, selector) => page.evaluate(selector => {
+      const seen = [...document.querySelectorAll(selector)].filter(img => img.checkVisibility({ opacityProperty: true }));
+      if (!seen.length) throw new Error(`nobody at ${selector}`);
+      return seen.filter(img => {
+        const who = img.getBoundingClientRect(), frame = (img.closest('.afiche, .doble') ?? document.documentElement).getBoundingClientRect();
+        return who.left < frame.left || who.right > frame.right || who.bottom > frame.bottom + 1;
+      }).map(img => img.getAttribute('src'));
+    }, selector);
+    const { page } = await open(t, size, { reduced: true });
+    for (const i of [0, 1, 2]) {
+      await page.locator('#inicio .quien label').nth(i).click(); await page.waitForTimeout(350);
+      assert.deepEqual(await cut(page, '.muneco img'), [], 'first screen');
+    }
+    await jump(page, 'otro'); await page.waitForTimeout(500);
+    assert.deepEqual(await cut(page, '.otro-foto :is(.o-lucha, .o-don, .o-tobi)'), [], 'closing');
+    const { page: brand } = await open(t, size, { path: 'marca.html', reduced: true });
+    for (const img of await brand.locator('.af-quien, .doble img').all()) { await img.scrollIntoViewIfNeeded(); await img.evaluate(i => i.decode()); }
+    assert.deepEqual(await cut(brand, '.af-quien, .doble img'), [], 'brand sheet');
+  });
+}
+
 test('saying gracias ends the round @CEB-3-S5', async t => {
   const { page } = await open(t, PHONE);
   await jump(page, 'otro'); await page.waitForTimeout(700);

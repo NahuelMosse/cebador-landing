@@ -27,6 +27,7 @@
 .doble{position:relative;width:100%;height:min(43svh,34vw);margin-bottom:clamp(14px,2svh,24px)}
 .doble svg{position:absolute;left:0;bottom:0;width:54%;height:62%}
 .doble img{position:absolute;right:4%;bottom:0;width:auto;height:100%;filter:drop-shadow(0 10px 10px rgb(0 0 0/.35))}
+[data-c=maracuya] .doble img{height:86%}
 .elenco h3{font-size:clamp(28px,2.5vw,46px)}
 .elenco p{margin-top:8px;font-weight:600}
 
@@ -69,7 +70,8 @@
 .afiche p{font:400 clamp(26px,3.1vw,62px)/.95 Chango}
 .afiche img{position:absolute;width:auto;filter:drop-shadow(0 12px 12px rgb(0 0 0/.35))}
 .af-lata{right:-7%;bottom:7%;height:62%}
-.af-quien{left:5%;bottom:-4%;height:56%}
+.af-quien{left:5%;bottom:4%;height:54%}
+[data-c=maracuya] .af-quien{height:46%}
 .afiche figcaption{position:absolute;right:0;bottom:0;padding:.5em .8em .55em;background:var(--tinta);color:var(--papel);font:400 clamp(16px,1.4vw,26px)/1 Chango}
 .cosas{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(14px,1.6vw,28px);margin-top:clamp(14px,1.6vw,28px)}
 .cosas figure{min-height:min(70svh,600px);display:flex;align-items:center;justify-content:center}
