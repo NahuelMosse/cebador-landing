@@ -4,30 +4,31 @@ const html = document.documentElement;
 const curtain = document.querySelector('.curtain');
 const bar = curtain.querySelector('.curtain-bar');
 const status = curtain.querySelector('.curtain-status');
+const progress = { loaded: 0, total: 0 };
 
 function render(extra = {}) {
-  const { loaded, total } = window.CanStage ? window.CanStage.progress : {};
-  const state = loaderState({ loaded, total, ...extra });
+  const state = loaderState({ ...progress, ...extra });
   bar.value = state.pct;
+  curtain.style.setProperty('--pct', state.pct / 100);
   status.textContent = state.label;
   return state;
 }
 
+export function showProgress(loaded, total) {
+  Object.assign(progress, { loaded, total });
+  render();
+}
+
 function remove() {
-  curtain.style.display = 'none';
-  curtain.setAttribute('aria-hidden', 'true');
+  curtain.hidden = true;
   html.dataset.loaded = '1';
 }
 
-function leave({ reduced }) {
+export function leave({ reduced }) {
   const { exit } = render({ ready: true, reduced });
-  if (exit === 'none' || !window.gsap) { remove(); return Promise.resolve(); }
+  if (exit === 'none') { remove(); return Promise.resolve(); }
+  html.dataset.entra = '1';
   return new Promise(resolve => {
-    gsap.timeline({ onComplete() { remove(); resolve(); } })
-      .to(curtain, { yPercent: -100, duration: .8, ease: 'expo.inOut' }, 0);
+    window.gsap.to(curtain, { yPercent: -100, duration: .7, ease: 'expo.inOut', onComplete() { remove(); resolve(); } });
   });
 }
-
-window.addEventListener('can:progress', () => render());
-render();
-window.CebadorLoader = { leave };

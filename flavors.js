@@ -1,30 +1,10 @@
-window.FLAVORS = {
-  pomelo: {
-    key: 'pomelo', idx: '01', short: 'Pomelo', sub: 'rosado, con una pizca de sal', price: '$2.900', unit: 2900,
-    line: 'Pomelo rosado recién exprimido y la yerba bien atrás. Amargo del lindo, final seco, ideal para la hora en que el sol pega fuerte.',
-    meters: { dulzor: 55, amargor: 72, burbuja: 82 },
-    label: { top: '#ff7f7f', bot: '#cf3550', ink: '#fff4ee', deep: '#7a1f33' },
-    fruit: { type: 'pomelo', rind: '#f1b94f', pith: '#fff1d6', flesh: ['#ffa3a3', '#ff5a6e'], seg: 10 },
-    leaf: false
-  },
-  menta: {
-    key: 'menta', idx: '02', short: 'Menta-limón', sub: 'lima, menta fresca y yerba', price: '$2.900', unit: 2900,
-    line: 'Lima bien ácida, menta recién cortada y la yerba al frente. La más fresca de las tres; se termina antes de que te des cuenta.',
-    meters: { dulzor: 35, amargor: 48, burbuja: 92 },
-    label: { top: '#52d99c', bot: '#0f7a59', ink: '#f2fff3', deep: '#0b3b2e' },
-    fruit: { type: 'lima', rind: '#3f8f26', pith: '#f1fbd6', flesh: ['#dff58b', '#a9d93f'], seg: 9 },
-    leaf: true
-  },
-  maracuya: {
-    key: 'maracuya', idx: '03', short: 'Maracuyá', sub: 'pulpa entera, semillas y todo', price: '$3.100', unit: 3100,
-    line: 'Maracuyá con su pulpa y sus semillitas, dulce arriba y ácido abajo. La que le gusta a quien dice que no le gusta el mate.',
-    meters: { dulzor: 78, amargor: 28, burbuja: 70 },
-    label: { top: '#ffc233', bot: '#e8800f', ink: '#2a1500', deep: '#4a2a05' },
-    fruit: { type: 'maracuya', rind: '#6b2142', pith: '#f6e9cf', flesh: ['#ffd25c', '#ff9a1a'], seg: 0 },
-    leaf: false
-  }
-};
-window.FLAVOR_ORDER = ['pomelo', 'menta', 'maracuya'];
+/* Los ingredientes, en el orden de la etiqueta: lo que va en <small> se lee, pero no grita. */
+const AGUA = 'Agua <small>gasificada</small>', MATE = '<small>Extracto<br>de</small> yerba mate';
 
-window.BOX_OFF = { 1: 0, 6: .06, 12: .1, 24: .15 };
-window.boxPrice = (k, n) => Math.round(window.FLAVORS[k].unit * n * (1 - window.BOX_OFF[n]) / 100) * 100;
+/* view.box: lugar de la lata dentro del dibujo de cada personaje (x, y, ancho, alto), sobre una vista de w por h. */
+export const FLAVORS = {
+  pomelo: { name: 'Pomelo', who: 'Doña Lucha', art: 'lucha', unit: 2900, sub: 'Rosado, con una pizca de sal.', quote: 'Decime que está rico y seguí tomando.', list: [AGUA, MATE, '<small>Jugo<br>de</small> pomelo', 'Sal'], view: { w: 2360, h: 2341, box: [1365, 990, 416, 1108] } },
+  menta: { name: 'Menta', who: 'Don Ramón', art: 'don', unit: 2900, sub: 'Con lima y hojas recién cortadas.', quote: 'El primero es mío. El segundo, vemos.', list: [AGUA, MATE, '<small>Jugo<br>de</small> lima', 'Menta'], view: { w: 2329, h: 2430, box: [1272, 1293, 416, 1023] } },
+  maracuya: { name: 'Maracuyá', who: 'Tobi', art: 'tobi', unit: 3100, sub: 'Pulpa entera, semillas y todo.', quote: '¿Me toca? ¿Ya me toca?', list: [AGUA, MATE, '<small>Pulpa<br>de</small> maracuyá', 'Semillas'], view: { w: 1857, h: 2454, box: [1217, 915, 319, 1031] } },
+};
+export const ORDER = ['pomelo', 'menta', 'maracuya'];

@@ -1,18 +1,21 @@
 # Cebador
 
-Sitio de una marca **ficticia** de mate soda en lata (mate frío con gas: pomelo, menta-limón y maracuyá). Es una pieza de portfolio hecha como ejercicio de diseño: **Cebador no es un producto real**, no se vende nada y ningún dato del sitio es verdadero (negocios, direcciones, reseñas, puntajes, precios, números de pedido). El nombre no es una marca registrada y cualquier parecido con una marca real es involuntario.
+Sitio de una marca **ficticia** de mate frío con gas en lata: pomelo, menta y maracuyá. Es una pieza de portfolio hecha como ejercicio de diseño: **Cebador no es un producto real**, no se vende nada, y los precios, los pedidos y los personajes son inventados. El nombre no es una marca registrada y cualquier parecido con una marca real es involuntario.
 
-## Qué tiene
+[Ver la página](https://nahuelmosse.github.io/cebador-landing/) · [Ver la marca](https://nahuelmosse.github.io/cebador-landing/marca.html)
 
-- Escena de lata con carrusel de sabores, giro al cambiar de sabor y arrastre con inercia.
-- Apertura de la lata con una anilla que se desliza (o Enter/Espacio) y armador de caja de 6, 12 o 24 latas.
-- Cajón "Tu caja", tabs de ciudad con lista de puntos de venta de ejemplo, newsletter con validación, barra de compra pegajosa.
-- Mobile first (desde 390 px), teclado completo y `prefers-reduced-motion`.
-- Sin build ni dependencias de red: HTML, CSS y JS estáticos.
+## La idea
+
+En la ronda de mate, el que dice "gracias" no toma más. De ahí sale todo: el titular (*No digas gracias*), los tres que ceban, las reglas que se leen girando alrededor de la mesa y el final, donde podés decir gracias y quedarte sin mate.
+
+- Cada sabor lo ceba alguien: Doña Lucha, Don Ramón o Tobi. Al elegir, cambian la persona, la lata y los colores. Se puede cambiar de sabor en cada parte donde hay una lata.
+- La lata se abre deslizando la anilla, con el dedo, el mouse o el teclado.
+- La caja de 6, 12 o 24 se arma lata por lata.
+- Anda desde 320 px, se usa entera con el teclado y respeta `prefers-reduced-motion`.
 
 ## Cómo verlo
 
-Cualquier servidor estático sirve:
+HTML, CSS y JS estáticos, sin build. Usa módulos, así que hace falta un servidor:
 
 ```
 npx serve .
@@ -20,31 +23,29 @@ npx serve .
 python -m http.server 8000
 ```
 
-Abrir `index.html` directo con `file://` no alcanza: la secuencia de cuadros se carga con `fetch`.
-
 ## Cómo se hizo
 
-- **Kit de trabajo con agentes** (SDD): requisitos congelados, pruebas por comportamiento y revisión por capturas a 390 y 1440 px.
-- **Blender (Cycles)**: modelo de la lata, material de aluminio, gotas de condensación y las secuencias de cuadros (giro de 48 cuadros por sabor y apertura de 24), exportadas a WebP.
-- **Modelo de imagen local**: el arte de las etiquetas (personajes y texturas) se generó en la máquina con Z-Image Turbo (cuantizado Q4_K, GGUF) a través de stable-diffusion.cpp, con Qwen3-4B-Instruct como codificador de texto. Después se retocó y compuso con scripts en Python.
-- **Personaje, bombilla y mate (b4)**: el personaje se vectorizó (trazado con vtracer) y la bombilla y el mate se dibujaron a mano en SVG; Z-Image Turbo local generó solo la base. Los renders del giro salen de `assets/turn-b4`.
-- **JavaScript propio** más GSAP y Lenis para animación y scroll suave. El sonido de apertura es una síntesis con WebAudio, sin archivos de audio.
+- **Lata**: modelo 3D propio en Blender (Cycles) con las medidas de una lata de 355 ml, tinta metalizada, gotas y reflejos de un estudio fotográfico real. Por sabor son 36 cuadros de giro, 20 de cámara (de la mesa a mirarla desde arriba) y 24 de apertura, en AVIF.
+- **Etiqueta**: dibujada con lo que piden el Código Alimentario Argentino (capítulo V) y la ley 27.642: leyenda de cafeína, denominación, contenido neto, tabla nutricional, ingredientes, elaborador y lote. Es un ejercicio de diseño, no un rótulo aprobado; los registros van en cero.
+- **Fruta, muñecos, mesa y cajón**: imágenes generadas con el modelo de imágenes de Codex a partir de una dirección propia (muñecos de madera pintada, media cara al sol y media a la sombra) y recortadas.
+- **Escena**: la lata, la mesa y la gente comparten una sola cámara medida en milímetros, que sube con el scroll.
+- **Movimiento**: GSAP y Lenis, más JavaScript propio.
 
-## Créditos y licencias
+## Pruebas
+
+```
+node --test test/*.test.mjs
+KIT_PLAYWRIGHT_ROOT=<carpeta con playwright> AXE_PATH=<axe.min.js> APP_URL=http://127.0.0.1:8000/ node --test test/page.e2e.mjs test/perf.e2e.mjs
+```
+
+## Licencias
 
 | Parte | Origen | Licencia |
 |---|---|---|
-| HTML, CSS, JS (`index.html`, `*.css`, `*.js` de la raíz) | Propio | MIT (`LICENSE`) |
-| Renders de la lata (`assets/turn-b4`, `assets/open`, `assets/can-*.webp`, `assets/rail`) | Propios, Blender | Derechos reservados por el autor; ver nota |
-| Arte de etiqueta (dentro de los renders) | Generado con Z-Image Turbo (Tongyi-MAI), Q4_K GGUF de leejet; texto en Qwen3-4B-Instruct-2507; VAE `ae.safetensors` | Z-Image Turbo y Qwen3: Apache 2.0. VAE `ae.safetensors`: licencia sin verificar; confirmarla en la distribución usada antes de publicar. Personaje trazado con vtracer; bombilla y mate dibujados en SVG (propios) |
-| Iluminación de los renders | HDRI de Poly Haven (`studio_small_09`) usado solo al renderizar; no se distribuye | CC0 |
-| Fraunces (`fonts/`) | The Fraunces Project Authors | SIL OFL 1.1 (`fonts/OFL-Fraunces.txt`) |
-| Schibsted Grotesk (`fonts/`) | The Schibsted-Grotesk Project Authors | SIL OFL 1.1 (`fonts/OFL-SchibstedGrotesk.txt`) |
-| GSAP 3.12.5 (`vendor/gsap.min.js`) | GreenSock | Licencia estándar sin cargo de GSAP (https://gsap.com/standard-license), no es MIT |
-| Lenis 1.1.18 (`vendor/lenis.min.js`) | darkroomengineering | MIT |
-
-Alcance de la licencia: `LICENSE` (MIT) cubre solo el código propio de la tabla. Las imágenes de `assets/` (latas renderizadas, arte de etiqueta), la marca y el nombre "Cebador" no se licencian: todos los derechos reservados. Las fuentes de `fonts/` y lo que está en `vendor/` conservan sus propias licencias.
-
-## Aviso
-
-Los puntos de venta, direcciones, reseñas y cifras son inventados para el ejercicio. Cualquier parecido con negocios reales es casual.
+| HTML, CSS, JS y tests | Propio | MIT (`LICENSE`) |
+| Lata, imágenes, símbolo y nombre (`assets/`) | Propios, ver "Cómo se hizo" | Todos los derechos reservados |
+| Chango (`fonts/`) | Fontstage | SIL OFL 1.1 (`fonts/OFL-Chango.txt`) |
+| Archivo (`fonts/`) | The Archivo Project Authors | SIL OFL 1.1 (`fonts/OFL-Archivo.txt`) |
+| Luz de estudio usada en el render (*Photo Studio Loft Hall*) | Poly Haven | CC0 |
+| GSAP 3.12.5 (`vendor/`) | GreenSock | [Licencia estándar de GSAP](https://gsap.com/standard-license), sin cargo |
+| Lenis 1.1.18 (`vendor/`) | darkroom.engineering | MIT |
